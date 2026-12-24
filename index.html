@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متن‌ساز AXMASTER | ویرایشگر گرافیکی</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">✦ متن‌ساز AXMASTER</div>
+  <button class="primary" id="exportBtn">⬇ خروجی تصویر</button>
+  <button id="addTextBtn">＋ متن جدید</button>
+  <button id="uploadBgBtn">▧ تصویر پس‌زمینه</button><input id="bgFile" type="file" accept="image/*" class="hidden">
+  <button id="clearBgBtn">حذف پس‌زمینه</button>
+  <span class="spacer"></span><span class="pill">بوم: <b id="sizeLabel">1920 × 1080</b></span>
+</header>
+<div class="app">
+<main class="stage-wrap">
+  <div class="stage-head">
+    <span class="pill">پیش‌نمایش زنده</span><button id="ratioBtn">نسبت تصویر: 16:9</button><button id="resetBtn">بازنشانی جایگاه</button><span class="spacer"></span><span class="hint">برای جابه‌جایی متن، آن را روی بوم بکشید.</span>
+  </div>
+  <div class="canvas-shell"><div class="canvas-holder"><canvas id="canvas" width="1920" height="1080"></canvas></div></div>
+  <div class="status"><span id="statusText">آماده‌ی طراحی</span><span>AXMASTER Studio · خروجی PNG</span></div>
+</main>
+<aside class="sidebar">
+  <div class="tabs"><button class="active" data-tab="textTab">متن و افکت</button><button data-tab="styleTab">ظاهر و بوم</button><button data-tab="layersTab">لایه‌ها</button></div>
+  <section id="textTab">
+    <div class="panel">
+      <h3>متن اصلی</h3>
+      <div class="field"><label>محتوای متن</label><textarea id="textValue">محتوای
+خوابام</textarea></div>
+      <div class="grid2">
+        <div class="field"><label>فونت</label><select id="font"><option value="Tahoma">Tahoma</option><option value="Arial">Arial</option><option value="B Titr">B Titr</option><option value="B Titr TIR">B Titr TIR</option><option value="Vazir">Vazir</option><option value="B Nasim">B Nasim</option><option value="sans-serif">Sans-serif</option><option value="serif">Serif</option><option value="Georgia">Georgia</option></select></div>
+        <div class="field"><label>ضخامت</label><select id="weight"><option value="900">خیلی ضخیم</option><option value="700">ضخیم</option><option value="400">معمولی</option></select></div>
+      </div>
+      <div class="field"><label>اندازه متن: <b id="fontSizeVal">150</b> px</label><input id="fontSize" type="range" min="35" max="300" value="150"></div>
+      <div class="grid2">
+        <div class="field"><label>رنگ متن</label><input id="fill" type="color" value="#ffe36b"></div>
+        <div class="field"><label>رنگ خط دور</label><input id="stroke" type="color" value="#24120b"></div>
+      </div>
+      <div class="field"><label>ضخامت خط دور: <b id="strokeVal">18</b></label><input id="strokeWidth" type="range" min="0" max="40" value="18"></div>
+      <div class="field"><label>فاصله خطوط: <b id="lineVal">0</b></label><input id="lineGap" type="range" min="-30" max="50" value="0"></div>
+    </div>
+    <div class="panel">
+      <h3>افکت‌های متن</h3>
+      <div class="grid2">
+        <div class="field"><label>رنگ درخشش</label><input id="glow" type="color" value="#ff8b18"></div>
+        <div class="field"><label>شدت درخشش</label><input id="glowSize" type="range" min="0" max="70" value="24"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>رنگ سایه</label><input id="shadow" type="color" value="#000000"></div>
+        <div class="field"><label>میزان سایه</label><input id="shadowSize" type="range" min="0" max="50" value="12"></div>
+      </div>
+      <div class="toolgrid">
+        <button id="boldBtn">پررنگ</button><button id="centerBtn">وسط‌چین</button><button id="resetFxBtn">حذف افکت</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>طرح‌های آماده</h3>
+      <div class="presets" id="presets">
+        <button class="preset selected" data-preset="gold"><strong style="color:#ffe36b">درخشش طلایی</strong><small>خط دور تیره + نور نارنجی</small></button>
+        <button class="preset" data-preset="ice"><strong style="color:#eafaff">یخی</strong><small>آبی روشن و درخشان</small></button>
+        <button class="preset" data-preset="fire"><strong style="color:#ffb13b">آتشین</strong><small>قرمز و نارنجی</small></button>
+        <button class="preset" data-preset="pink"><strong style="color:#ff9bd5">نئونی صورتی</strong><small>صورتی و بنفش</small></button>
+        <button class="preset" data-preset="green"><strong style="color:#baff75">سبز نئونی</strong><small>سبز درخشان</small></button>
+        <button class="preset" data-preset="white"><strong style="color:#fff">سفید کلاسیک</strong><small>سایه‌ی ملایم</small></button>
+      </div>
+    </div>
+  </section>
+  <section id="styleTab" class="hidden">
+    <div class="panel"><h3>پس‌زمینه بوم</h3>
+      <div class="grid2"><div class="field"><label>رنگ پس‌زمینه</label><input id="bgColor" type="color" value="#101321"></div><div class="field"><label>شفافیت</label><select id="transparent"><option value="no">رنگی</option><option value="yes">شفاف (PNG)</option></select></div></div>
+      <div class="field"><label>ابعاد تصویر</label><select id="ratio"><option value="16:9">16:9 · ویدیو</option><option value="1:1">1:1 · مربع</option><option value="9:16">9:16 · استوری</option><option value="4:3">4:3 · کلاسیک</option></select></div>
+      <p class="hint">تصویر پس‌زمینه را می‌توانید از دکمه بالای صفحه انتخاب کنید. خروجی با کیفیت اصلی بوم ذخیره می‌شود.</p>
+    </div>
+    <div class="panel"><h3>موقعیت متن</h3>
+      <div class="field"><label>موقعیت افقی: <b id="xVal">50%</b></label><input id="posX" type="range" min="0" max="100" value="50"></div>
+      <div class="field"><label>موقعیت عمودی: <b id="yVal">55%</b></label><input id="posY" type="range" min="0" max="100" value="55"></div>
+      <div class="field"><label>چرخش: <b id="rotateVal">0°</b></label><input id="rotate" type="range" min="-25" max="25" value="0"></div>
+    </div>
+  </section>
+  <section id="layersTab" class="hidden">
+    <div class="panel"><h3>لایه‌ها</h3><div id="layerList"></div><button id="duplicateBtn" style="width:100%;margin-top:8px">⧉ کپی لایه انتخاب‌شده</button><button id="deleteBtn" class="danger" style="width:100%;margin-top:8px">حذف لایه انتخاب‌شده</button></div>
+    <div class="panel"><h3>راهنما</h3><p class="hint">برای انتخاب لایه روی متن در پیش‌نمایش کلیک کنید. هر لایه را می‌توانید جداگانه ویرایش و جابه‌جا کنید.</p></div>
+  </section>
+</aside>
+</div>
+<script src="js/app.js"></script>
+</body></html>
